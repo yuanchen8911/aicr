@@ -8,7 +8,7 @@ Status of each nightly UAT lane on `main`, over the last 3 days.
 A lane is one reservation (`infra/uat/reservations.yaml`) run at one intent.
 Status follows the lane's most recent completed run; the pass count covers the whole window.
 
-Generated 2026-12-02T19:48:01Z from `f89858c3e` ([run](https://github.com/NVIDIA/aicr/actions/runs/46952185219)).
+Generated 2026-12-02T20:00:29Z from `94a3c43c1`.
 
 **12 lanes** — 4 passing, 4 failing, 0 not reporting, 4 opted out.
 
