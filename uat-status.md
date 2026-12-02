@@ -8,24 +8,24 @@ Status of each nightly UAT lane on `main`, over the last 3 days.
 A lane is one reservation (`infra/uat/reservations.yaml`) run at one intent.
 Status follows the lane's most recent completed run; the pass count covers the whole window.
 
-Generated 2026-12-02T19:37:50Z from `a6f0f184a` ([run](https://github.com/NVIDIA/aicr/actions/runs/46952185219)).
+Generated 2026-12-02T19:48:01Z from `f89858c3e` ([run](https://github.com/NVIDIA/aicr/actions/runs/46952185219)).
 
 **12 lanes** — 4 passing, 4 failing, 0 not reporting, 4 opted out.
 
 | Lane | Service / GPU | Status | Window | Last run | Detail | Notes |
 |---|---|---|---|---|---|---|
-| `aws-gb300-1` | EKS / GB300 | ➖ opted-out | — | — | nightly-intents: [] — bring-up mode, manual dispatch only |  |
-| `aws-gb300-2` | EKS / GB300 | ➖ opted-out | — | — | nightly-intents: [] — bring-up mode, manual dispatch only |  |
-| `aws-h100` | EKS / H100 | ➖ opted-out | — | — | nightly-intents: [] — bring-up mode, manual dispatch only |  |
-| `aws-h100-ct-1` | EKS / H100 | ➖ opted-out | — | — | nightly-intents: [] — bring-up mode, manual dispatch only |  |
-| `aws-h100-ct-2/inference` | EKS / H100 | ❌ fail | 0/3 | [12-02 06:00Z](https://github.com/NVIDIA/aicr/actions/runs/46821225033) | install (apply) failed _(ambiguous)_ |  |
-| `aws-h100-ct-2/training` | EKS / H100 | ❌ fail | 0/3 | [12-02 04:04Z](https://github.com/NVIDIA/aicr/actions/runs/46807240808) | readiness gate: expected-resources: deployment phase did not pass 2x consecutively within 3600s (last streak 0, 10… _(product)_ |  |
-| `azure-h100/inference` | AKS / H100 | ❌ fail | 0/3 | [12-02 05:26Z](https://github.com/NVIDIA/aicr/actions/runs/46817098404) | bringup infra failed _(infra)_ |  |
-| `azure-h100/training` | AKS / H100 | ❌ fail | 0/3 | [12-02 04:04Z](https://github.com/NVIDIA/aicr/actions/runs/46807226350) | bringup infra failed _(infra)_ |  |
 | `gcp-h100/inference` | GKE / H100 | ✅ pass | 2/3 | [12-02 05:16Z](https://github.com/NVIDIA/aicr/actions/runs/46815908078) |  |  |
 | `gcp-h100/training` | GKE / H100 | ✅ pass | 3/3 | [12-02 04:04Z](https://github.com/NVIDIA/aicr/actions/runs/46807229161) |  |  |
 | `kind-h100/inference` | Kind / H100 | ✅ pass | 3/3 | [12-02 04:34Z](https://github.com/NVIDIA/aicr/actions/runs/46810819925) |  |  |
 | `kind-h100/training` | Kind / H100 | ✅ pass | 3/3 | [12-02 04:04Z](https://github.com/NVIDIA/aicr/actions/runs/46807232295) |  |  |
+| `aws-h100-ct-2/inference` | EKS / H100 | ❌ fail | 0/3 | [12-02 06:00Z](https://github.com/NVIDIA/aicr/actions/runs/46821225033) | install (apply) failed _(ambiguous)_ |  |
+| `aws-h100-ct-2/training` | EKS / H100 | ❌ fail | 0/3 | [12-02 04:04Z](https://github.com/NVIDIA/aicr/actions/runs/46807240808) | readiness gate: expected-resources: deployment phase did not pass 2x consecutively within 3600s (last streak 0, 10… _(product)_ |  |
+| `azure-h100/inference` | AKS / H100 | ❌ fail | 0/3 | [12-02 05:26Z](https://github.com/NVIDIA/aicr/actions/runs/46817098404) | bringup infra failed _(infra)_ |  |
+| `azure-h100/training` | AKS / H100 | ❌ fail | 0/3 | [12-02 04:04Z](https://github.com/NVIDIA/aicr/actions/runs/46807226350) | bringup infra failed _(infra)_ |  |
+| `aws-gb300-1` | EKS / GB300 | ➖ opted-out | — | — | nightly-intents: [] — bring-up mode, manual dispatch only |  |
+| `aws-gb300-2` | EKS / GB300 | ➖ opted-out | — | — | nightly-intents: [] — bring-up mode, manual dispatch only |  |
+| `aws-h100` | EKS / H100 | ➖ opted-out | — | — | nightly-intents: [] — bring-up mode, manual dispatch only |  |
+| `aws-h100-ct-1` | EKS / H100 | ➖ opted-out | — | — | nightly-intents: [] — bring-up mode, manual dispatch only |  |
 
 ## Reading this table
 
