@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-02T20:00:29Z",
+  "generatedAt": "2026-12-03T00:22:33Z",
   "repo": "NVIDIA/aicr",
   "windowDays": 3,
-  "commit": "94a3c43c1e16210eb74708c55221a4237f4297ca",
+  "commit": "66a99aa6d",
   "summary": {
     "total": 12,
     "pass": 4,
@@ -13,6 +13,7 @@
   },
   "excluded": {
     "offBranch": 3,
+    "offEvent": 0,
     "stale": 0,
     "nonNightly": 34
   },
@@ -168,7 +169,7 @@
       "service": "EKS",
       "accelerator": "gb300",
       "status": "opted-out",
-      "detail": "nightly-intents: [] — bring-up mode, manual dispatch only",
+      "detail": "not in the nightly batch (nightly-intents: [])",
       "passed": 0,
       "completed": 0
     },
@@ -179,7 +180,7 @@
       "service": "EKS",
       "accelerator": "gb300",
       "status": "opted-out",
-      "detail": "nightly-intents: [] — bring-up mode, manual dispatch only",
+      "detail": "not in the nightly batch (nightly-intents: [])",
       "passed": 0,
       "completed": 0
     },
@@ -190,7 +191,7 @@
       "service": "EKS",
       "accelerator": "h100",
       "status": "opted-out",
-      "detail": "nightly-intents: [] — bring-up mode, manual dispatch only",
+      "detail": "not in the nightly batch (nightly-intents: [])",
       "passed": 0,
       "completed": 0
     },
@@ -201,7 +202,7 @@
       "service": "EKS",
       "accelerator": "h100",
       "status": "opted-out",
-      "detail": "nightly-intents: [] — bring-up mode, manual dispatch only",
+      "detail": "not in the nightly batch (nightly-intents: [])",
       "passed": 0,
       "completed": 0
     }
