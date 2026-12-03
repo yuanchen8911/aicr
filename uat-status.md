@@ -6,9 +6,11 @@
 
 Status of each nightly UAT lane on `main`, over the last 3 days.
 A lane is one reservation (`infra/uat/reservations.yaml`) run at one intent.
-Status follows the lane's most recent completed run; the pass count covers the whole window.
+Status follows the lane's most recent result, which must come from the
+most recent nightly batch that was due — a lane that missed it reads `no-run`
+with its last result still linked. The pass count covers the whole window.
 
-Generated 2026-12-02T20:00:29Z from `94a3c43c1`.
+Generated 2026-12-03T00:22:33Z from `66a99aa6d`.
 
 **12 lanes** — 4 passing, 4 failing, 0 not reporting, 4 opted out.
 
@@ -22,10 +24,10 @@ Generated 2026-12-02T20:00:29Z from `94a3c43c1`.
 | `aws-h100-ct-2/training` | EKS / H100 | ❌ fail | 0/3 | [12-02 04:04Z](https://github.com/NVIDIA/aicr/actions/runs/46807240808) | readiness gate: expected-resources: deployment phase did not pass 2x consecutively within 3600s (last streak 0, 10… _(product)_ |  |
 | `azure-h100/inference` | AKS / H100 | ❌ fail | 0/3 | [12-02 05:26Z](https://github.com/NVIDIA/aicr/actions/runs/46817098404) | bringup infra failed _(infra)_ |  |
 | `azure-h100/training` | AKS / H100 | ❌ fail | 0/3 | [12-02 04:04Z](https://github.com/NVIDIA/aicr/actions/runs/46807226350) | bringup infra failed _(infra)_ |  |
-| `aws-gb300-1` | EKS / GB300 | ➖ opted-out | — | — | nightly-intents: [] — bring-up mode, manual dispatch only |  |
-| `aws-gb300-2` | EKS / GB300 | ➖ opted-out | — | — | nightly-intents: [] — bring-up mode, manual dispatch only |  |
-| `aws-h100` | EKS / H100 | ➖ opted-out | — | — | nightly-intents: [] — bring-up mode, manual dispatch only |  |
-| `aws-h100-ct-1` | EKS / H100 | ➖ opted-out | — | — | nightly-intents: [] — bring-up mode, manual dispatch only |  |
+| `aws-gb300-1` | EKS / GB300 | ➖ opted-out | — | — | not in the nightly batch (nightly-intents: []) |  |
+| `aws-gb300-2` | EKS / GB300 | ➖ opted-out | — | — | not in the nightly batch (nightly-intents: []) |  |
+| `aws-h100` | EKS / H100 | ➖ opted-out | — | — | not in the nightly batch (nightly-intents: []) |  |
+| `aws-h100-ct-1` | EKS / H100 | ➖ opted-out | — | — | not in the nightly batch (nightly-intents: []) |  |
 
 ## Reading this table
 
@@ -36,7 +38,7 @@ Generated 2026-12-02T20:00:29Z from `94a3c43c1`.
 
 ## Runs not counted
 
-Only a nightly-batch cell dispatched from `main` establishes a lane's health. These runs carried a matching title but did not qualify:
+Only a nightly-batch cell dispatched from `main`, by `workflow_dispatch`, establishes a lane's health. These runs carried a matching title but did not qualify:
 
 - **34** not a nightly cell — a daytime provision-and-hold or teardown, or a manual dispatch. The run-name carries no lifecycle, and a teardown succeeds every working day without running prep or validate, so counting one would paint a lane green after its CUJ stopped running.
 - **3** dispatched from a ref other than `main`. The `@ main` token in the title is the `aicr_version` input, not the source ref.
