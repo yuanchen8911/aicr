@@ -207,7 +207,7 @@ func TestDeadPatternsAndUnmatched(t *testing.T) {
 
 func TestWriteGitHubOutput(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "out")
-	if err := writeGitHubOutput(path, &Result{All: false, Groups: []string{"kwok-git"}}); err != nil {
+	if err := appendGitHubOutput(path, map[string]any{"all": false, "groups": []string{"kwok-git"}}, []string{"all", "groups"}); err != nil {
 		t.Fatal(err)
 	}
 	got, err := os.ReadFile(path)
@@ -351,7 +351,7 @@ func TestRun(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			out := filepath.Join(t.TempDir(), "gh")
 			var w strings.Builder
-			err := run(&w, table, base, head, tt.changed, out, false, "")
+			err := run(&w, options{table: table, base: base, head: head, changedFiles: tt.changed, ghOutput: out})
 			if (err != nil) != tt.wantErr {
 				t.Fatalf("run error = %v, wantErr %v", err, tt.wantErr)
 			}
@@ -372,18 +372,18 @@ func TestRun(t *testing.T) {
 	}
 
 	t.Run("needs base and head", func(t *testing.T) {
-		if err := run(io.Discard, table, base, "", "", "", false, ""); err == nil {
+		if err := run(io.Discard, options{table: table, base: base}); err == nil {
 			t.Error("run accepted a missing -head")
 		}
 	})
 	t.Run("missing table", func(t *testing.T) {
-		if err := run(io.Discard, filepath.Join(dir, "absent"), base, head, "", "", false, ""); err == nil {
+		if err := run(io.Discard, options{table: filepath.Join(dir, "absent"), base: base, head: head}); err == nil {
 			t.Error("run accepted a missing table")
 		}
 	})
 	t.Run("oversized input", func(t *testing.T) {
 		big := write("big.yaml", "a: "+strings.Repeat("x", maxInput)+"\n")
-		if err := run(io.Discard, table, big, head, "", "", false, ""); err == nil {
+		if err := run(io.Discard, options{table: table, base: big, head: head}); err == nil {
 			t.Error("run accepted an input over the limit")
 		}
 	})
@@ -392,7 +392,7 @@ func TestRun(t *testing.T) {
 func TestRunCheck(t *testing.T) {
 	t.Chdir(filepath.Join("..", ".."))
 	var w strings.Builder
-	if err := run(&w, tablePath, "", "", "", "", true, ""); err != nil {
+	if err := run(&w, options{table: tablePath, check: true}); err != nil {
 		t.Fatalf("-check on the committed table: %v", err)
 	}
 	if !strings.Contains(w.String(), "0 keys have no route") {
@@ -411,7 +411,7 @@ func TestRunCheck(t *testing.T) {
 	if err := os.WriteFile(stale, []byte("groups: [a]\nroutes:\n  - keys: [no_such.key]\n    groups: [a]\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := run(io.Discard, stale, "", "", "", "", true, ""); err == nil {
+	if err := run(io.Discard, options{table: stale, check: true}); err == nil {
 		t.Error("-check passed a table whose pattern matches no key")
 	}
 }
@@ -459,7 +459,7 @@ func TestRunReplay(t *testing.T) {
 	gitT("commit", "-q", "-m", "remove settings")
 
 	var w strings.Builder
-	if err := run(&w, table, "", "", "", "", false, "HEAD"); err != nil {
+	if err := run(&w, options{table: table, replay: "HEAD"}); err != nil {
 		t.Fatalf("replay: %v", err)
 	}
 	out := w.String()
@@ -492,7 +492,7 @@ func TestRunReplay(t *testing.T) {
 	shallow := filepath.Join(t.TempDir(), "shallow")
 	gitT("clone", "-q", "--depth", "1", "--branch", "before-removal", "file://"+repo, shallow)
 	t.Chdir(shallow)
-	err := run(io.Discard, table, "", "", "", "", false, "HEAD")
+	err := run(io.Discard, options{table: table, replay: "HEAD"})
 	if err == nil || !strings.Contains(err.Error(), "shallow clone") {
 		t.Errorf("replay in a shallow clone: err = %v, want a shallow-clone error", err)
 	}
