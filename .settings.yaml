@@ -56,7 +56,7 @@ linting:
   # renovate: datasource=github-releases depName=golangci/golangci-lint depType=linting
   golangci_lint: 'v2.15.0'
   # renovate: datasource=pypi depName=yamllint depType=linting
-  yamllint: '1.38.0'
+  yamllint: '1.37.1'
   # renovate: datasource=github-releases depName=google/addlicense depType=linting
   addlicense: 'v1.2.0'
   # Same move off `go install` as setup_envtest in testing_tools (#2667).
