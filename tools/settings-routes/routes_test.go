@@ -403,7 +403,7 @@ func TestRunCheck(t *testing.T) {
 	if err := os.WriteFile(partial, []byte("groups: [a]\nroutes:\n  - keys: [linting.yamllint]\n    groups: [a]\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := run(io.Discard, partial, "", "", "", "", true, ""); err == nil || !strings.Contains(err.Error(), "keys with no route") {
+	if err := run(io.Discard, options{table: partial, check: true}); err == nil || !strings.Contains(err.Error(), "keys with no route") {
 		t.Errorf("-check on a table missing routes: err = %v, want a no-route error", err)
 	}
 
@@ -482,7 +482,7 @@ func TestRunReplay(t *testing.T) {
 	gitT("init", "-q", bad)
 	t.Chdir(bad)
 	commit("a: 1\n---\na: 2\n", "add two documents")
-	if err := run(io.Discard, table, "", "", "", "", false, "HEAD"); err == nil {
+	if err := run(io.Discard, options{table: table, replay: "HEAD"}); err == nil {
 		t.Error("replay accepted an added .settings.yaml with two documents")
 	}
 	t.Chdir(repo)
